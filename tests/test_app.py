@@ -29,6 +29,25 @@ def test_page_renders(page, team, monkeypatch):
         script.unlink(missing_ok=True)
 
 
+@pytest.mark.parametrize("team", [None, "1"])
+def test_players_rankings_view_renders(team, monkeypatch):
+    """The Rankings view isn't the default, so the page smoke test above never reached it."""
+    monkeypatch.setenv("FANTASY_DEMO", "1")
+    src = (ROOT / "app.py").read_text().replace("nav.run()", "page_players()")
+    script = ROOT / "_pagetest_players_rankings.py"
+    script.write_text(src)
+    try:
+        at = AppTest.from_file(str(script), default_timeout=300)
+        if team:
+            at.query_params["team"] = team
+        at.session_state["players_view"] = "Rankings"
+        at.run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert len(at.main.children) > 2, "page should render content"
+    finally:
+        script.unlink(missing_ok=True)
+
+
 def test_splash_variants_render_and_escape():
     from fantasy import splash
     for v in splash.VARIANTS:

@@ -26,7 +26,7 @@ import altair as alt
 from fantasy import hub, insights, leaders, nba_data, power, splash, trade
 from fantasy import ui
 from fantasy import accounts
-from fantasy.categories import by_name, cats, cat_names, category_value, compare, fmt_value
+from fantasy.categories import by_name, cats, cat_names, category_value, compare, fmt_value, z_cols
 from fantasy.categories import use as use_scoring
 from fantasy.ui import e, pct, signed
 from fantasy.yahoo_client import TEAM_WEEK_COLUMNS
